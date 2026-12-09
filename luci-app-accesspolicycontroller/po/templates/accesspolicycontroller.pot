@@ -137,3 +137,167 @@ msgstr ""
 #: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:122
 msgid "Whitelist mode blocks devices not on the whitelist. Blacklist mode blocks only devices on the blacklist."
 msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:93
+msgid "Name, IPv4 address and MAC address are all required."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:100
+msgid "A static lease with this MAC or IPv4 address already exists."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:102
+msgid "Create a static DHCP lease from this entry."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:129
+msgid "Static DHCP lease added. Click \"Save & Apply\" to activate it."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:134
+msgid "Unable to add the static DHCP lease: %s"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:150
+msgid "Set as static"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:243
+msgid "Dynamic DHCP"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:244
+msgid "Dynamically allocate DHCP addresses on the selected application interfaces. If disabled, only clients having static leases will be served."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Enter a lease time such as 12h, 30m or infinite."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "The minimum lease time is 2 minutes (2m)."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Create a static DHCP lease for %s (%s, %s)."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Lease time"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Cancel"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Create"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Available IPv4 addresses in %s/%d: %s"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "none"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Duplicate IPv4 addresses: %s"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "e.g. %s"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "This IPv4 address is already used by whitelist entry \"%s\"."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Total entries: %d"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Set all as static"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Create static DHCP leases for all eligible whitelist entries."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Create static DHCP leases for %d whitelist entries that have a name, IPv4 address and MAC address but no static lease yet."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "%d static DHCP leases added. Click \"Save & Apply\" to activate them."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Sort by IPv4"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Sort entries by IPv4 address in ascending order. Entries without an IPv4 address go last."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Unexpected response"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "%d of %d device remarks were added."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Close"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "No whitelist entry has both a remark and a MAC address."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Send the remark and MAC address of %d whitelist entries to %s?"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "%d entries are skipped because they have no remark or MAC address, or the remark contains unsupported characters."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Send"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Unable to reach %s: %s"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Add remarks to bandix"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Add remarks to bandix-plus"
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Send the remark and MAC address of every whitelist entry so the plugin shows device remarks."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "%s is not installed on this router."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Unable to determine the monitored interface."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Not seen by bandix-plus yet."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "%d devices were skipped because %s has not seen them yet. It only accepts remarks for known devices, so run this again after they connect."
+msgstr ""

@@ -111,3 +111,126 @@ msgstr "黑名单"
 
 msgid "Whitelist mode blocks devices not on the whitelist. Blacklist mode blocks only devices on the blacklist."
 msgstr "白名单模式会阻止不在白名单中的设备。黑名单模式只阻止黑名单中的设备。"
+
+msgid "Name, IPv4 address and MAC address are all required."
+msgstr "必须同时填写名称、IPv4 地址和 MAC 地址。"
+
+msgid "A static lease with this MAC or IPv4 address already exists."
+msgstr "已存在使用此 MAC 或 IPv4 地址的静态租约。"
+
+msgid "Create a static DHCP lease from this entry."
+msgstr "使用此条目创建静态 DHCP 租约。"
+
+msgid "Static DHCP lease added. Click \"Save & Apply\" to activate it."
+msgstr "已添加静态 DHCP 租约。请点击“保存并应用”使其生效。"
+
+msgid "Unable to add the static DHCP lease: %s"
+msgstr "无法添加静态 DHCP 租约：%s"
+
+msgid "Set as static"
+msgstr "设为静态"
+
+msgid "Dynamic DHCP"
+msgstr "动态 DHCP"
+
+msgid "Dynamically allocate DHCP addresses on the selected application interfaces. If disabled, only clients having static leases will be served."
+msgstr "在所选应用接口上动态分配 DHCP 地址。禁用后，仅为拥有静态租约的客户端提供服务。"
+
+msgid "Enter a lease time such as 12h, 30m or infinite."
+msgstr "请输入租期，例如 12h、30m 或 infinite。"
+
+msgid "The minimum lease time is 2 minutes (2m)."
+msgstr "最短租期为 2 分钟（2m）。"
+
+msgid "Create a static DHCP lease for %s (%s, %s)."
+msgstr "为 %s（%s，%s）创建静态 DHCP 租约。"
+
+msgid "Lease time"
+msgstr "租期"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Available IPv4 addresses in %s/%d: %s"
+msgstr "%s/%d 中可用的 IPv4 地址：%s"
+
+msgid "none"
+msgstr "无"
+
+msgid "Duplicate IPv4 addresses: %s"
+msgstr "重复的 IPv4 地址：%s"
+
+msgid "e.g. %s"
+msgstr "例如 %s"
+
+msgid "This IPv4 address is already used by whitelist entry \"%s\"."
+msgstr "此 IPv4 地址已被白名单条目“%s”使用。"
+
+msgid "Total entries: %d"
+msgstr "总条数：%d"
+
+msgid "Set all as static"
+msgstr "全部设为静态"
+
+msgid "Create static DHCP leases for all eligible whitelist entries."
+msgstr "为所有符合条件的白名单条目创建静态 DHCP 租约。"
+
+msgid "Create static DHCP leases for %d whitelist entries that have a name, IPv4 address and MAC address but no static lease yet."
+msgstr "为 %d 个已填写名称、IPv4 地址和 MAC 地址且尚无静态租约的白名单条目创建静态 DHCP 租约。"
+
+msgid "%d static DHCP leases added. Click \"Save & Apply\" to activate them."
+msgstr "已添加 %d 条静态 DHCP 租约。请点击“保存并应用”使其生效。"
+
+msgid "Sort by IPv4"
+msgstr "按 IPv4 排序"
+
+msgid "Sort entries by IPv4 address in ascending order. Entries without an IPv4 address go last."
+msgstr "按 IPv4 地址从小到大排序，没有 IPv4 地址的条目排在最后。"
+
+msgid "Unexpected response"
+msgstr "返回结果异常"
+
+msgid "%d of %d device remarks were added."
+msgstr "已添加 %d / %d 条设备备注。"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "No whitelist entry has both a remark and a MAC address."
+msgstr "没有同时包含备注和 MAC 地址的白名单条目。"
+
+msgid "Send the remark and MAC address of %d whitelist entries to %s?"
+msgstr "是否将 %d 条白名单条目的备注和 MAC 地址发送到 %s？"
+
+msgid "%d entries are skipped because they have no remark or MAC address, or the remark contains unsupported characters."
+msgstr "有 %d 条因缺少备注或 MAC 地址、或备注包含不支持的字符而被跳过。"
+
+msgid "Send"
+msgstr "发送"
+
+msgid "Unable to reach %s: %s"
+msgstr "无法连接 %s：%s"
+
+msgid "Add remarks to bandix"
+msgstr "向 bandix 添加设备备注"
+
+msgid "Add remarks to bandix-plus"
+msgstr "向 bandix-plus 添加设备备注"
+
+msgid "Send the remark and MAC address of every whitelist entry so the plugin shows device remarks."
+msgstr "发送每条白名单条目的备注和 MAC 地址，使插件显示设备备注。"
+
+msgid "%s is not installed on this router."
+msgstr "路由器上未安装 %s。"
+
+msgid "Unable to determine the monitored interface."
+msgstr "无法确定被监控的接口。"
+
+msgid "Not seen by bandix-plus yet."
+msgstr "bandix-plus 尚未发现该设备。"
+
+msgid "%d devices were skipped because %s has not seen them yet. It only accepts remarks for known devices, so run this again after they connect."
+msgstr "有 %d 个设备已跳过，因为 %s 尚未发现它们。它只接受已知设备的备注，请在这些设备连接后再次执行。"

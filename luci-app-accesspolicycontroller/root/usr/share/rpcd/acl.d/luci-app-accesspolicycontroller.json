@@ -2,10 +2,17 @@
 	"luci-app-accesspolicycontroller": {
 		"description": "Grant access to the access policy controller",
 		"read": {
-			"uci": [ "accesspolicycontroller" ]
+			"ubus": {
+				"luci.bandix_plus": [ "getDevices" ]
+			},
+			"uci": [ "accesspolicycontroller", "dhcp", "bandix_plus" ]
 		},
 		"write": {
-			"uci": [ "accesspolicycontroller" ]
+			"ubus": {
+				"luci.bandix": [ "setHostname" ],
+				"luci.bandix_plus": [ "getDevices", "setDeviceHostname" ]
+			},
+			"uci": [ "accesspolicycontroller", "dhcp" ]
 		}
 	}
 }
