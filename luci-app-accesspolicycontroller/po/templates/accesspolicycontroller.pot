@@ -146,6 +146,18 @@ msgstr ""
 msgid "A static lease with this MAC or IPv4 address already exists."
 msgstr ""
 
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Multiple static DHCP leases match the original MAC and IPv4 address. Resolve the duplicates before saving."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "Cannot clear the MAC or IPv4 address while a matching static DHCP lease exists."
+msgstr ""
+
+#: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js
+msgid "The new MAC or IPv4 address is already used by another static DHCP lease."
+msgstr ""
+
 #: luci-app-accesspolicycontroller/htdocs/luci-static/resources/view/accesspolicycontroller.js:102
 msgid "Create a static DHCP lease from this entry."
 msgstr ""

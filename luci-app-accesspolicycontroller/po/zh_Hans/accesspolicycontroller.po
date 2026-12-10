@@ -118,6 +118,15 @@ msgstr "必须同时填写名称、IPv4 地址和 MAC 地址。"
 msgid "A static lease with this MAC or IPv4 address already exists."
 msgstr "已存在使用此 MAC 或 IPv4 地址的静态租约。"
 
+msgid "Multiple static DHCP leases match the original MAC and IPv4 address. Resolve the duplicates before saving."
+msgstr "多个静态 DHCP 租约与原 MAC 和 IPv4 地址匹配，请先解决重复问题再保存。"
+
+msgid "Cannot clear the MAC or IPv4 address while a matching static DHCP lease exists."
+msgstr "存在匹配的静态 DHCP 租约时，不能清空 MAC 或 IPv4 地址。"
+
+msgid "The new MAC or IPv4 address is already used by another static DHCP lease."
+msgstr "新的 MAC 或 IPv4 地址已被其他静态 DHCP 租约使用。"
+
 msgid "Create a static DHCP lease from this entry."
 msgstr "使用此条目创建静态 DHCP 租约。"
 

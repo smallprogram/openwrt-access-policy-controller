@@ -66,6 +66,12 @@ Open **Services -> Access Policy Controller** in LuCI.
 	disabled when the corresponding app is not installed.
 	Deleting a whitelist entry also removes the static lease with the same MAC
 	and IPv4 address, if one exists.
+	Editing an entry synchronizes its name, MAC and IPv4 address to the unique
+	static lease matching its previous MAC and IPv4 address, regardless of how
+	that lease was created; other lease settings are preserved. Clearing the MAC
+	or IPv4 address, conflicting with another static lease, or matching multiple
+	leases prevents saving until the conflict is resolved. Changes take effect
+	on **Save & Apply**.
 	The Whitelist header lists the IPv4 addresses still free in the subnet of
 	each application interface (excluding the router address and addresses used
 	by whitelist entries or static leases), flags duplicate whitelist addresses,

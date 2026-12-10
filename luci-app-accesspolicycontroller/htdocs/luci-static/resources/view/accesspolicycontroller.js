@@ -796,6 +796,110 @@ function removeStaticLeases(sectionId) {
 	});
 }
 
+function prepareStaticLeaseUpdate(original, values) {
+	const oldMac = original.mac;
+	const oldIp = original.ipv4;
+	const oldName = original.name;
+
+	if (!oldMac || !oldIp ||
+	    (oldMac.toLowerCase() === (values.mac || '').toLowerCase() &&
+	     oldIp === values.ipv4 && oldName === values.name))
+		return null;
+
+	const hosts = uci.sections('dhcp', 'host');
+	const matches = hosts.filter(function(host) {
+		return host.ip === oldIp && normalizeMacs(host.mac).indexOf(oldMac.toLowerCase()) !== -1;
+	});
+
+	if (!matches.length)
+		return null;
+	if (matches.length > 1)
+		throw new Error(_('Multiple static DHCP leases match the original MAC and IPv4 address. Resolve the duplicates before saving.'));
+	if (!values.mac || !values.ipv4)
+		throw new Error(_('Cannot clear the MAC or IPv4 address while a matching static DHCP lease exists.'));
+
+	const host = matches[0];
+	const conflict = hosts.some(function(other) {
+		if (other['.name'] === host['.name'])
+			return false;
+
+		return (values.ipv4 !== oldIp && other.ip === values.ipv4) ||
+			(values.mac.toLowerCase() !== oldMac.toLowerCase() &&
+			 normalizeMacs(other.mac).indexOf(values.mac.toLowerCase()) !== -1);
+	});
+
+	if (conflict)
+		throw new Error(_('The new MAC or IPv4 address is already used by another static DHCP lease.'));
+
+	return { host: host, oldMac: oldMac, values: values };
+}
+
+function updateStaticLease(update) {
+	if (!update)
+		return;
+
+	const host = update.host;
+	const values = update.values;
+	const replaceMac = function(value) {
+		return value.replace(/\S+/g, function(mac) {
+			return mac.toLowerCase() === update.oldMac.toLowerCase() ? values.mac.toUpperCase() : mac;
+		});
+	};
+
+	uci.set('dhcp', host['.name'], 'name', values.name);
+	uci.set('dhcp', host['.name'], 'ip', values.ipv4);
+	if (update.oldMac.toLowerCase() !== values.mac.toLowerCase())
+		uci.set('dhcp', host['.name'], 'mac',
+			Array.isArray(host.mac) ? host.mac.map(replaceMac) : replaceMac(host.mac));
+}
+
+function addStaticLeaseSync(section) {
+	const addModalOptions = section.addModalOptions;
+
+	section.addModalOptions = function(modalSection, sectionId) {
+		const result = addModalOptions.apply(this, arguments);
+		const map = modalSection.map;
+		const save = map.save;
+		const original = {
+			name: uci.get('accesspolicycontroller', sectionId, 'name'),
+			ipv4: uci.get('accesspolicycontroller', sectionId, 'ipv4'),
+			mac: uci.get('accesspolicycontroller', sectionId, 'mac')
+		};
+		let syncError;
+
+		map.save = function(callback, silent) {
+			if (syncError) {
+				syncError.remove();
+				syncError = null;
+			}
+			const values = {};
+			[ 'name', 'ipv4', 'mac' ].forEach(function(key) {
+				const option = modalSection.children.find(function(child) { return child.option === key; });
+				const value = option ? option.formvalue(sectionId) : null;
+				values[key] = value == null ? uci.get('accesspolicycontroller', sectionId, key) : value;
+			});
+
+			let update;
+			try {
+				update = prepareStaticLeaseUpdate(original, values);
+			}
+			catch (e) {
+				syncError = E('div', { 'class': 'alert-message danger' }, [ E('p', e.message) ]);
+				map.root.insertBefore(syncError, map.root.firstChild);
+				return Promise.reject(e);
+			}
+
+			return save.call(this, function() {
+				updateStaticLease(update);
+				if (callback)
+					return callback();
+			}, silent);
+		};
+
+		return result;
+	};
+}
+
 function addStaticLeaseCleanup(section) {
 	const handleRemove = section.handleRemove;
 
@@ -809,6 +913,7 @@ function addStaticLeaseCleanup(section) {
 
 function addStaticLeaseButton(section) {
 	addStaticLeaseCleanup(section);
+	addStaticLeaseSync(section);
 
 	section.render = function() {
 		return form.GridSection.prototype.render.apply(this, arguments).then(function(sectionEl) {
