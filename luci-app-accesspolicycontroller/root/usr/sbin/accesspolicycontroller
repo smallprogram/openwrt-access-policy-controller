@@ -97,6 +97,23 @@ has_valid_acl_entry() {
 	[ "$HAS_VALID_ACL_ENTRY" = 1 ]
 }
 
+emit_address_bootstrap_rule() {
+	local section="$1"
+	local ipv4 ipv6 mac
+	config_get ipv4 "$section" ipv4
+	config_get ipv6 "$section" ipv6
+	config_get mac "$section" mac
+	valid_mac "$mac" || return 0
+	# Clients without an address yet use 0.0.0.0 / :: / fe80::, so ip saddr rules never match them
+	if valid_ipv4 "$ipv4"; then
+		printf '\t\tether saddr %s udp sport 68 udp dport 67 counter accept\n' "$mac"
+	fi
+	if valid_ipv6 "$ipv6"; then
+		printf '\t\tether saddr %s udp sport 546 udp dport 547 counter accept\n' "$mac"
+		printf '\t\tether saddr %s icmpv6 type { nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } counter accept\n' "$mac"
+	fi
+}
+
 emit_policy_rules() {
 	local mode="$1"
 	if [ "$mode" = whitelist ]; then
@@ -131,6 +148,7 @@ build_nft_rules() {
 			printf '\t\tiifname "%s" jump lan_local_policy\n' "$device"
 		done
 		printf '\t}\n\tchain lan_local_policy {\n'
+		[ "$mode" = whitelist ] && config_foreach emit_address_bootstrap_rule whitelist
 		emit_policy_rules "$mode"
 		printf '\t}\n'
 	fi
